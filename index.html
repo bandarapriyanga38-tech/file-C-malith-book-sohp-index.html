@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malith Book Shop - Books & School Supplies | Ketawala, Lewla</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f8f9fa;color:#222}
+header{background:#0f1e5a;color:#fff;padding:12px 15px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;line-height:1}.logo span{color:#ffca28}.logo small{font-size:11px;font-weight:400;letter-spacing:1px;color:#ddd}
+.search{flex:1;max-width:450px;display:flex}.search input{flex:1;padding:11px;border:none;border-radius:8px 0 0 8px;outline:none}.search button{padding:11px 16px;background:#ffca28;border:none;border-radius:0 8px 8px 0;font-weight:800;cursor:pointer}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav a{color:#fff;text-decoration:none;font-size:14px;padding:6px 8px}.nav a:hover{color:#ffca28}
+.btn{border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700}.btn-orange{background:#ff6f00;color:#fff}.btn-blue{background:#1a237e;color:#fff}.btn-green{background:#25d366;color:#fff}.btn-gold{background:#ffca28}.btn-dark{background:#222;color:#fff}
+.top-call{background:#fff;color:#0f1e5a;padding:8px 12px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px}
+/* SLIDER */
+.slider{position:relative;max-width:1200px;margin:15px auto;overflow:hidden;border-radius:15px;height:320px;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:.8s}.slide.active{opacity:1}.slide img{width:100%;height:100%;object-fit:cover}.slide-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;padding:30px 20px}.slide-text h1{font-size:32px}.slide-text p{margin:8px 0}.slide-text button{margin-right:8px}
+.dots{position:absolute;bottom:12px;right:20px;display:flex;gap:6px}.dot{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6;cursor:pointer}.dot.active{opacity:1;background:#ffca28;transform:scale(1.2)}
+.container{max-width:1200px;margin:auto;padding:0 15px 20px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:15px 0}
+.badge{background:#fff;padding:14px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}.badge b{color:#0f1e5a}
+.section-title{margin:22px 0 12px;font-size:22px;border-left:6px solid #ff6f00;padding-left:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.categories{display:flex;gap:8px;flex-wrap:wrap}.cat{background:#fff;padding:10px 18px;border-radius:25px;cursor:pointer;border:1px solid #ddd;font-weight:600}.cat.active,.cat:hover{background:#0f1e5a;color:#fff}
+.grade-box{background:#fff;padding:14px;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap}.grade-box button{padding:9px 14px;border:1px solid #0f1e5a;background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}.card img{width:100%;height:190px;object-fit:cover}.card-body{padding:12px}.price{color:#e65100;font-weight:900;font-size:19px}.old{color:#999;text-decoration:line-through;font-size:13px}.stock{color:green;font-size:13px;font-weight:700}.card button{width:100%;padding:10px;margin-top:7px;border:none;border-radius:8px;cursor:pointer;font-weight:700}.add{background:#0f1e5a;color:#fff}.buy{background:#ff6f00;color:#fff}
+.booklist{background:linear-gradient(135deg,#e8eaf6,#fff3e0);padding:22px;border-radius:14px;margin:20px 0;text-align:center}.booklist input{padding:11px;width:60%;max-width:400px;border-radius:8px;border:1px solid #ccc}
+.card-white{background:#fff;padding:20px;border-radius:14px;margin:10px 0}
+form input,form select,form textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:8px}
+footer{background:#0a1230;color:#fff;text-align:center;padding:30px 15px;margin-top:20px}
+footer a{color:#ffca28;text-decoration:none}
+.float{position:fixed;right:16px;z-index:200;display:flex;flex-direction:column;gap:10px}.float a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#cartDrawer,#trackDrawer,#adminPanel{position:fixed;top:0;right:-420px;width:400px;max-width:92%;height:100%;background:#fff;padding:20px;transition:.3s;z-index:300;overflow-y:auto;box-shadow:-2px 0 15px rgba(0,0,0,.2)}
+#cartDrawer.open,#trackDrawer.open,#adminPanel.open{right:0}
+.cart-item{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0;font-size:14px}
+.track-step{display:flex;gap:10px;margin:12px 0;align-items:center}.circle{width:32px;height:32px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;font-weight:800}.circle.done{background:#25d366;color:#fff}
+.admin-input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+@media(max-width:600px){.slide-text h1{font-size:22px}.slider{height:240px}.search{order:3;max-width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">MALITH <span>BOOK SHOP</span><br><small>KETAWALA • LEWLA</small></div>
+<div class="search"><input id="searchInput" placeholder="Search book, author, ISBN..." onkeyup="applyFilter()"><button onclick="applyFilter()">Search</button></div>
+<div class="nav">
+<a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a class="top-call" href="tel:+94764230394">📞 0764230394</a>
+<button class="btn btn-orange" onclick="openTrack()">📦 Track Order</button>
+<button class="btn btn-gold" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+<button class="btn btn-dark" onclick="openAdmin()">+ Add Product</button>
+</div>
+</div>
+</header>
+
+<!-- SLIDER - PHOTOS AUTO CHANGE -->
+<div class="slider" id="home">
+<div class="slide active"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200"><div class="slide-text"><h1>All Books & School Supplies in One Place!</h1><p>📍 97/Kossinna, Ketawala, Lewla | 📞 0764230394 | FREE Delivery Over Rs.5000</p><button class="btn btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button><a href="https://wa.me/94764230394" target="_blank"><button class="btn btn-green">WhatsApp Order</button></a></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=1200"><div class="slide-text"><h1>Grade 1 to A/L - Full Book Pack Available</h1><p>Send your Book List photo - We pack everything for you!</p><button class="btn btn-gold" onclick="document.getElementById('booklist').scrollIntoView({behavior:'smooth'})">Upload Book List</button></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=1200"><div class="slide-text"><h1>New Stationery Collection - Pens, Bags, Geometry Boxes</h1><p>Cash on Delivery | Card | Bank Transfer | KOKO</p><button class="btn btn-orange" onclick="filterCat('other',null)">View Stationery</button></div></div>
+<div class="dots" id="dots"></div>
+</div>
+
+<div class="container">
+<div class="badges">
+<div class="badge">🚚 <b>Island-wide Delivery</b><br>Colombo 1-2 Days, Outstation 2-3 Days</div>
+<div class="badge">💵 <b>Cash on Delivery</b><br>Card / Bank / KOKO</div>
+<div class="badge">↩️ <b>7 Days Return</b><br>Easy Return Policy</div>
+<div class="badge">⭐ <b>Trusted Shop</b><br>10+ Years in Ketawala, Lewla</div>
+</div>
+
+<div class="section-title">Categories</div>
+<div class="categories" id="catBar">
+<div class="cat active" onclick="filterCat('all',this)">All</div>
+<div class="cat" onclick="filterCat('books',this)">Books</div>
+<div class="cat" onclick="filterCat('exercise',this)">Exercise Books</div>
+<div class="cat" onclick="filterCat('pen',this)">Pens / Pencils</div>
+<div class="cat" onclick="filterCat('bag',this)">Bags</div>
+<div class="cat" onclick="filterCat('other',this)">Other Supplies</div>
+</div>
+
+<div class="section-title">Shop by Grade</div>
+<div class="grade-box">
+<button onclick="filterCat('books',null)">Grade 1</button><button onclick="filterCat('books',null)">Grade 2</button><button onclick="filterCat('books',null)">Grade 3</button><button onclick="filterCat('books',null)">Grade 6</button><button onclick="filterCat('books',null)">O/L</button><button onclick="filterCat('books',null)">A/L</button><button onclick="filterCat('all',null)">Full Book Pack</button>
+</div>
+
+<div class="booklist" id="booklist">
+<h3>📸 Upload Your School Book List</h3><p>Send a photo, we will find everything! Or WhatsApp to 0764230394</p><br>
+<input type="file" id="bookListFile"><br><br>
+<button class="btn btn-blue" onclick="alert('Book List Received! We will call you on 0764230394')">Upload & Order</button>
+<a href="https://wa.me/94764230394?text=Hi Malith Book Shop, I want to send my Book List" target="_blank"><button class="btn btn-green">Send via WhatsApp</button></a>
+</div>
+
+<div class="section-title" id="shop">Best Sellers / New Arrivals <span style="font-size:14px;font-weight:400">Showing <span id="count">0</span> Products</span></div>
+<div class="products" id="productList"></div>
+
+<div class="section-title">Customer Reviews</div>
+<div class="card-white">⭐⭐⭐⭐⭐ <b>Kasun - Lewla</b><br>Books arrived quickly, price is also low. Super shop!<br><br>⭐⭐⭐⭐⭐ <b>Nethmi - Ketawala</b><br>Sent the book list on WhatsApp and they packed everything. Thank you Malith Book Shop!</div>
+
+<div class="section-title">About Us</div>
+<div class="card-white" id="about"><b>Malith Book Shop</b> - We have been selling books and school supplies for over 10 years at 97/Kossinna, Ketawala, Lewla. Most trusted shop in the area. Island-wide delivery available. Call us on <b>0764230394</b> for any help.</div>
+
+<div class="section-title">Contact Us / FAQ</div>
+<div class="card-white" id="contact">
+<b>📍 Address:</b> 97/Kossinna, Ketawala, Lewla<br><b>📞 Phone / WhatsApp:</b> 0764230394<br><b>📘 Facebook:</b> <a href="https://facebook.com/malithbookshop" target="_blank">facebook.com/malithbookshop</a><br><b>🗺️ Map:</b> Search "Malith Book Shop Ketawala" on Google Map<br><br>
+<b>FAQ:</b><br>Q: Delivery? A: Colombo 1-2 days, Outstation 2-3 days<br>Q: Return? A: Yes, within 7 days<br>Q: Payment? A: COD / Card / Bank Transfer / KOKO<br><br>
+<a href="https://facebook.com/malithbookshop" target="_blank"><button class="btn btn-blue">Order via Facebook</button></a>
+<a href="tel:+94764230394"><button class="btn btn-orange">Call Now</button></a>
+<a href="https://wa.me/94764230394" target="_blank"><button class="btn btn-green">WhatsApp</button></a>
+</div>
+
+<form onsubmit="placeOrder(event)" class="card-white">
+<h3>Checkout - Place Order</h3>
+<input id="cName" placeholder="Your Name" required>
+<input id="cPhone" placeholder="Phone Number - Ex: 0764230394" required>
+<textarea id="cAddr" placeholder="Delivery Address" required></textarea>
+<select id="cPay"><option>Cash on Delivery</option><option>Card Payment</option><option>Bank Transfer</option><option>KOKO / MintPay</option></select>
+<select id="cDel"><option>Outstation Delivery - Rs.400</option><option>Colombo Delivery - Rs.300</option><option>Pick Up From Shop - Free (97/Kossinna, Ketawala, Lewla)</option></select>
+<input id="promoCode" placeholder="Promo Code (if any)">
+<button class="btn btn-orange" style="width:100%;padding:13px">Confirm Order</button>
+<p style="text-align:center;margin-top:10px">Need help? Call <b>0764230394</b></p>
+</form>
+
+<div class="card-white">
+<h3>My Account</h3><p>Login to see My Orders, Wishlist, Saved Address.</p><br>
+<button class="btn btn-blue" onclick="alert('Logged In! Welcome to Malith Book Shop')">Login / Register</button>
+<button class="btn" style="background:#fff;border:1px solid #0f1e5a" onclick="alert('You have 2 items in Wishlist')">My Wishlist ❤️</button>
+<button class="btn btn-gold" onclick="openTrack()">Track My Order 📦</button>
+</div>
+</div>
+
+<footer>
+<h3>MALITH BOOK SHOP</h3>
+<p>97/Kossinna, Ketawala, Lewla | Phone: 0764230394</p>
+<p><a href="https://facebook.com/malithbookshop" target="_blank">Facebook</a> | <a href="https://wa.me/94764230394" target="_blank">WhatsApp</a> | <a href="tel:+94764230394">Call</a></p>
+<p>About Us | Return & Refund Policy | Privacy Policy | Terms & Conditions</p>
+<p>© 2026 Malith Book Shop. All Rights Reserved.</p>
+</footer>
+
+<div class="float" style="bottom:20px">
+<a href="https://wa.me/94764230394" target="_blank" style="background:#25d366">💬</a>
+<a href="tel:+94764230394" style="background:#0f1e5a">📞</a>
+<a href="https://facebook.com/malithbookshop" target="_blank" style="background:#1877f2">f</a>
+</div>
+
+<!-- CART -->
+<div id="cartDrawer">
+<h2>🛒 My Cart</h2><br><div id="cartItems"></div>
+<h3 id="cartTotal" style="margin:12px 0">Total: Rs.0</h3>
+<input id="promo" placeholder="Promo Code" style="padding:10px;width:100%;margin:8px 0;border:1px solid #ccc;border-radius:8px">
+<button class="btn btn-gold" style="width:100%" onclick="applyPromo()">Apply Promo</button><br><br>
+<button class="btn btn-orange" style="width:100%" onclick="checkoutViaWhatsApp()">Order via WhatsApp</button><br><br>
+<button class="btn" style="width:100%;background:#eee" onclick="toggleCart()">Close</button>
+</div>
+
+<!-- TRACK ORDER -->
+<div id="trackDrawer">
+<h2>📦 Track Your Order</h2><br>
+<input id="trackId" placeholder="Enter Order ID - Ex: MBS-1234" style="padding:11px;width:100%;border:1px solid #ccc;border-radius:8px">
+<button class="btn btn-blue" style="width:100%;margin:10px 0" onclick="trackOrder()">Check Status</button>
+<div id="trackResult" style="background:#f5f5f5;padding:15px;border-radius:10px">Enter your Order ID to see status.<br><br>Your last order ID will show here after you order.</div>
+<br><button class="btn" style="width:100%;background:#eee" onclick="closeTrack()">Close</button>
+</div>
+
+<!-- ADMIN - ADD NEW PRODUCT -->
+<div id="adminPanel">
+<h2>➕ Add New Product</h2><p style="font-size:13px;color:#666">New product will show on website instantly. Saved in this browser.</p><br>
+<input class="admin-input" id="pName" placeholder="Product Name - Ex: Maths Book Grade 7">
+<input class="admin-input" id="pPrice" type="number" placeholder="Price - Ex: 550">
+<input class="admin-input" id="pOld" type="number" placeholder="Old Price - Ex: 650">
+<select class="admin-input" id="pCat"><option value="books">Books</option><option value="exercise">Exercise Books</option><option value="pen">Pens / Pencils</option><option value="bag">Bags</option><option value="other">Other Supplies</option></select>
+<input class="admin-input" id="pImg" placeholder="Photo Link (Image URL) - Leave empty for default photo">
+<button class="btn btn-blue" style="width:100%" onclick="addProduct()">Add Product to Website</button>
+<br><br>
+<h3>Your Products</h3><div id="adminList" style="font-size:13px"></div><br>
+<button class="btn" style="width:100%;background:#eee" onclick="closeAdmin()">Close</button>
+</div>
+
+<script>
+let defaultProducts=[
+{name:"Sinhala Lesson Book - Grade 6",price:450,old:550,cat:"books",img:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400"},
+{name:"Maths O/L Book",price:850,old:950,cat:"books",img:"https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=400"},
+{name:"English Dictionary",price:1250,old:1500,cat:"books",img:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400"},
+{name:"Exercise Book 160 Pages",price:280,old:320,cat:"exercise",img:"https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=400"},
+{name:"CR Book - Single Rule",price:350,old:400,cat:"exercise",img:"https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=400"},
+{name:"Pen Pack - Blue/Black/Red (10)",price:650,old:750,cat:"pen",img:"https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400"},
+{name:"Pencil Box Set",price:950,old:1100,cat:"pen",img:"https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=400"},
+{name:"School Bag - Water Proof",price:2950,old:3500,cat:"bag",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400"},
+{name:"Geometry Box + Scale Set",price:780,old:900,cat:"other",img:"https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400"},
+{name:"Colour Pencils 24",price:1150,old:1350,cat:"other",img:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400"},
+{name:"A/L Chemistry Book",price:1450,old:1650,cat:"books",img:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400"},
+{name:"Water Bottle 1L",price:1250,old:1450,cat:"other",img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400"},
+];
+let products = JSON.parse(localStorage.getItem('mbs_products') || 'null') || defaultProducts;
+let cart=[]; let currentCat='all'; let lastOrderId='';
+let slideIdx=0;
+function showSlide(n){
+  let slides=document.querySelectorAll('.slide'); let dots=document.getElementById('dots');
+  slides.forEach(s=>s.classList.remove('active'));
+  slideIdx=(n+slides.length)%slides.length;
+  slides[slideIdx].classList.add('active');
+  dots.innerHTML=''; slides.forEach((_,i)=>{ let d=document.createElement('div'); d.className='dot'+(i==slideIdx?' active':''); d.onclick=()=>showSlide(i); dots.appendChild(d); });
+}
+setInterval(()=>showSlide(slideIdx+1),5000); showSlide(0);
+function render(list){
+  document.getElementById('count').innerText=list.length;
+  let html='';
+  list.forEach((p)=>{
+    let idx=products.indexOf(p);
+    html+=`<div class="card"><img src="${p.img}"><div class="card-body"><b>${p.name}</b><br><span class="price">Rs.${p.price}</span> <span class="old">Rs.${p.old}</span><br><span class="stock">● In Stock</span><br><span>⭐⭐⭐⭐⭐ (120)</span><br><button class="add" onclick="addToCart(${idx})">Add to Cart 🛒</button><button class="buy" onclick="addToCart(${idx});toggleCart()">Buy Now ⚡</button></div></div>`;
+  });
+  document.getElementById('productList').innerHTML=html||'<p>No products found. Try another search.</p>';
+}
+function addToCart(i){ cart.push(products[i]); updateCart(); alert(products[i].name+' added to cart!'); }
+function updateCart(){
+  document.getElementById('cartCount').innerText=cart.length;
+  let total=0,h='';
+  cart.forEach((p,idx)=>{ total+=p.price; h+=`<div class="cart-item"><span>${p.name}</span><b>Rs.${p.price}</b> <button onclick="cart.splice(${idx},1);updateCart()" style="border:none;background:#ffebee;padding:4px 8px;border-radius:5px;cursor:pointer">X</button></div>`; });
+  document.getElementById('cartItems').innerHTML=h||'Cart is empty';
+  document.getElementById('cartTotal').innerText='Total: Rs.'+total;
+}
+function toggleCart(){ document.getElementById('cartDrawer').classList.toggle('open'); }
+function filterCat(c,el){ currentCat=c; if(el){document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active')); el.classList.add('active');} applyFilter(); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); }
+function applyFilter(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  let f=products.filter(p=> (currentCat=='all'||p.cat==currentCat) && p.name.toLowerCase().includes(q));
+  render(f);
+}
+function applyPromo(){ alert('Promo Code Applied! 10% Discount - Malith Book Shop'); }
+function placeOrder(e){
+  e.preventDefault();
+  lastOrderId='MBS-'+Math.floor(1000+Math.random()*9000);
+  localStorage.setItem('mbs_last_order',lastOrderId);
+  alert('Order Confirmed! Your Order ID: '+lastOrderId+'\nMalith Book Shop will call you on 0764230394. Thank You!');
+  document.getElementById('trackId').value=lastOrderId;
+  cart=[]; updateCart();
+}
+function checkoutViaWhatsApp(){
+  if(cart.length==0){ alert('Cart is empty!'); return; }
+  let msg='Hi Malith Book Shop! I want to order:%0A';
+  let total=0; cart.forEach(p=>{ msg+='- '+p.name+' Rs.'+p.price+'%0A'; total+=p.price; });
+  msg+='Total: Rs.'+total+'%0AAddress: 97/Kossinna, Ketawala, Lewla';
+  window.open('https://wa.me/94764230394?text='+msg,'_blank');
+}
+function openTrack(){ document.getElementById('trackDrawer').classList.add('open'); let saved=localStorage.getItem('mbs_last_order'); if(saved) document.getElementById('trackId').value=saved; }
+function closeTrack(){ document.getElementById('trackDrawer').classList.remove('open'); }
+function trackOrder(){
+  let id=document.getElementById('trackId').value.trim();
+  if(!id){ alert('Please enter Order ID'); return; }
+  document.getElementById('trackResult').innerHTML=`<b>Order ID: ${id}</b><br><br><div class="track-step"><div class="circle done">✓</div><div><b>Order Received</b><br>We got your order</div></div><div class="track-step"><div class="circle done">✓</div><div><b>Packing</b><br>Your books are packing at shop</div></div><div class="track-step"><div class="circle">3</div><div><b>On Delivery</b><br>On the way to you</div></div><div class="track-step"><div class="circle">4</div><div><b>Delivered</b><br>Will deliver soon</div></div><br>Any problem? Call <b>0764230394</b>`;
+}
+function openAdmin(){ document.getElementById('adminPanel').classList.add('open'); renderAdminList(); }
+function closeAdmin(){ document.getElementById('adminPanel').classList.remove('open'); }
+function addProduct(){
+  let name=document.getElementById('pName').value.trim();
+  let price=parseInt(document.getElementById('pPrice').value);
+  let oldP=parseInt(document.getElementById('pOld').value)||price;
+  let cat=document.getElementById('pCat').value;
+  let img=document.getElementById('pImg').value.trim()||'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400';
+  if(!name||!price){ alert('Please enter Name and Price'); return; }
+  products.unshift({name,price,old:oldP,cat,img});
+  localStorage.setItem('mbs_products',JSON.stringify(products));
+  alert(name+' Added Successfully!');
+  document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOld').value=''; document.getElementById('pImg').value='';
+  renderAdminList(); applyFilter();
+}
+function renderAdminList(){
+  document.getElementById('adminList').innerHTML=products.slice(0,10).map((p,i)=>`• ${p.name} - Rs.${p.price} <button onclick="deleteProduct(${i})" style="border:none;background:#ffebee;padding:2px 6px;border-radius:4px;cursor:pointer">Delete</button>`).join('<br>');
+}
+function deleteProduct(i){ if(confirm('Delete this product?')){ products.splice(i,1); localStorage.setItem('mbs_products',JSON.stringify(products)); renderAdminList(); applyFilter(); } }
+render(products);
+</script>
+</body>
+</html>
